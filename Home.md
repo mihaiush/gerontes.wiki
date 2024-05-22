@@ -28,9 +28,6 @@ frontend system
     http-request use-service lua.gerontes_get if { path -m beg /gget/ }
     
 listen redis__gerontes
-    mode tcp
-    option tcplog
-    no log
     bind 127.0.0.1:6379
     server redis1 127.0.0.1:16379
     server redis2 127.0.0.1:26379
