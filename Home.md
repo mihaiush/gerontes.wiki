@@ -9,9 +9,8 @@ global
     tune.lua.log.stderr auto
 
 defaults
-    mode http 
+    mode tcp 
     log stdout format raw local0 debug
-    option httplog
     option dontlognull
 
 resolvers default
