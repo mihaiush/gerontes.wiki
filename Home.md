@@ -3,22 +3,27 @@
 haproxy.cfg:
 ```
 global
-    no log
+    log stdout format raw local0 info
     lua-load init.lua
     tune.lua.log.loggers off
     tune.lua.log.stderr auto
 
 defaults
     mode tcp 
-    log stdout format raw local0 debug
+    no log
     option dontlognull
 
 resolvers default
     parse-resolv-conf
 
-frontend gerontes
+frontend system
     bind *:8090
+    mode http
     no log
+    stats enable
+    stats uri /stats
+    stats refresh 10s
+    stats admin if TRUE
     http-request use-service lua.gerontes_dump if { path -m str /gdump }
     http-request use-service lua.gerontes_get if { path -m beg /gget/ }
     
