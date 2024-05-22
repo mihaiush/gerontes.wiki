@@ -1,6 +1,6 @@
 # How do you use it.
 
-haproxy.cfg:
+## haproxy.cfg:
 ```
 global
     log stdout format raw local0 info
@@ -35,7 +35,7 @@ listen redis__gerontes
     server redis1 127.0.0.1:16379
     server redis2 127.0.0.1:26379
 ```
-init.lua:
+## init.lua:
 ```
 local gerontes_config =  {
     servers = {
@@ -57,3 +57,4 @@ local gerontes_config =  {
 gerontes = require('gerontes')
 gerontes.init(gerontes_config)
 ```
+# Configuration
