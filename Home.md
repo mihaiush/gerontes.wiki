@@ -55,3 +55,17 @@ gerontes = require('gerontes')
 gerontes.init(gerontes_config)
 ```
 # Configuration
+## gerontes
+Gerontes configuration is a LUA table with the following sections:
+* params, configuration parameters
+* servers, list of servers to check
+* net, list of network endpoints to check
+### params
+|Name|Description|Default|
+|---|---|---|
+|`sleep`|time to sleep between two checks (sec)|`0.3`|
+|`timeout_tcp`|timeout for tcp connect (sec), used by net checks|`sleep`|
+|`timeout_http`|timeout fro http client (sec), used by server checks|`5 * sleep`|
+|`fail_multiplier`|how much to increase the sleep time for failed checks|`10`|
+|`fail_soft_net`|after how many failures to consider a net check failed|`10`|
+|`fail_soft_server`|after how many failures to consider a server check failed|`3`|
