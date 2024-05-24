@@ -57,10 +57,17 @@ gerontes.init(gerontes_config)
 # Configuration
 ## gerontes
 Gerontes configuration is a LUA table with the following sections:
-* params, configuration parameters
-* servers, list of servers to check
-* net, list of network endpoints to check
+* params, list, configuration parameters
+* servers, table, servers to check
+* net, table, network endpoints to check
+
 ### params
+```
+params = {
+    PARAMETER_NAME = PARAMETER_VALUE, 
+    ...
+}
+```
 |Name|Description|Default|
 |---|---|---|
 |`sleep`|time to sleep between two checks (sec)|`0.3`|
@@ -69,3 +76,23 @@ Gerontes configuration is a LUA table with the following sections:
 |`fail_multiplier`|how much to increase the sleep time for failed checks|`10`|
 |`fail_soft_net`|after how many failures to consider a net check failed|`10`|
 |`fail_soft_server`|after how many failures to consider a server check failed|`3`|
+
+### servers
+```
+servers = { 
+    LABEL = {
+        PARAMETER_NAME = PARAMETER_VALUE, 
+        ...
+    }
+    ...
+}
+```
+The labels are server names from haproxy config.
+|Name|Description||
+|---|---|---|
+|`type`|How to evaluate data colected from server|`up_time_sec`, uptime in seconds|
+|||`start_time_sec`, server start unixtime|
+|||`precalc`, an already calculated value collected from a `get` gerontes endpoint, all the other parameters except `url` are ignored|
+|`url`|URL to connect to get server info||
+|`selector`|LUA pattern. Result of `url` call is evaluated line by line using `selector` and the result of first match is processed according to `type`|
+|`weight`|Integer `0..99`. Used to differentiate servers with the same age|Default `0`|  
